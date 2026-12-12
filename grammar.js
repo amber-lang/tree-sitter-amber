@@ -111,7 +111,7 @@ module.exports = grammar({
             ")",
         ),
 
-        subscript: $ => seq("[", $._expression, "]"),
+        subscript: $ => prec(1, seq("[", $._expression, "]")),
         subscript_expression: $ => prec(5, seq($._expression, $.subscript)),
 
         variable_init: $ => seq(choice("const", "let"), $.variable_assignment),
