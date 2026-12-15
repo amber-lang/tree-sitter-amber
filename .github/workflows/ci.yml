@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly, to catch syntax changes landing in amber `staging`
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  grammar:
+    name: Grammar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check generated parser is up to date
+        run: |
+          npm run generate
+          if ! git diff --exit-code -- src; then
+            echo "::error::src/ is out of date. Run 'npm run generate' and commit the result."
+            exit 1
+          fi
+
+      - name: Run corpus tests
+        run: npm test
+
+      - name: Validate queries
+        run: |
+          for query in queries/*.scm; do
+            echo "Checking $query"
+            ./node_modules/.bin/tree-sitter query "$query" example/amber.ab > /dev/null
+          done
+
+  amber-syntax:
+    name: Amber syntax (staging)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Checkout amber staging
+        uses: actions/checkout@v7
+        with:
+          repository: amber-lang/amber
+          ref: staging
+          path: amber
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Setup Amber
+        uses: lens0021/setup-amber@v2
+        with:
+          amber-version: 0.6.0-alpha
+
+      - name: Parse every Amber file
+        run: amber run scripts/check-amber-syntax.ab amber

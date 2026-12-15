@@ -1,0 +1,81 @@
+// Parses every .ab file of an Amber checkout with this grammar and fails on
+// any ERROR or MISSING node.
+//
+// Run from the repository root (after `npm ci`):
+//   amber run scripts/check-amber-syntax.ab [path-to-amber-repo]
+//
+// The path defaults to `../amber`.
+
+import { dir_exists, file_exists, file_write } from "std/fs"
+import { split_lines, starts_with, text_contains, replace } from "std/text"
+
+const tree_sitter = "node_modules/.bin/tree-sitter"
+
+// Fixtures that are invalid Amber on purpose
+const excluded_dirs = [
+    "src/tests/erroring/",
+]
+const excluded_files = [
+    "src/tests/testing/parse_no_msg.ab",
+    "src/tests/testing/tokenize_error.ab",
+]
+
+fun abort(message: Text, code: Int): Null {
+    trust $ echo "error: {message}" >&2 $
+    exit(code)
+}
+
+fun is_excluded(path: Text): Bool {
+    for dir in excluded_dirs {
+        if starts_with(path, dir): return true
+    }
+    for file in excluded_files {
+        if path == file: return true
+    }
+    return false
+}
+
+fun list_amber_files(amber_dir: Text): [Text] {
+    const found = trust $ cd "{amber_dir}" && find . -name "*.ab" -type f | sed "s|^\./||" | sort $
+    let files = [Text]
+    for path in split_lines(found) {
+        if not is_excluded(path): files += ["{amber_dir}/{path}"]
+    }
+    return files
+}
+
+main(args) {
+    let amber_dir = "../amber"
+    if len(args) > 1: amber_dir = args[1]
+
+    if not dir_exists("{amber_dir}/src"): abort("Amber repository not found at '{amber_dir}'", 2)
+    if not file_exists(tree_sitter): abort("{tree_sitter} not found; run 'npm ci' in the repository root first", 2)
+    amber_dir = trust $ cd "{amber_dir}" && pwd $
+
+    const files = list_amber_files(amber_dir)
+    echo("Parsing {len(files)} Amber files from {amber_dir}")
+
+    const list_file = trust $ mktemp $
+    let content = ""
+    for file in files {
+        content += "{file}\n"
+    }
+    file_write(list_file, content) failed {
+        abort("cannot write the file list to {list_file}", 2)
+    }
+
+    const output = trust $ "{tree_sitter}" parse --quiet --stat --paths "{list_file}" 2>&1 $
+    const parse_status = status()
+    trust $ rm -f "{list_file}" $
+
+    let summary = ""
+    for line in split_lines(output) {
+        if text_contains(line, "(ERROR") or text_contains(line, "(MISSING") {
+            echo(replace(line, "{amber_dir}/", ""))
+        }
+        if starts_with(line, "Total parses:"): summary = line
+    }
+    echo(summary)
+
+    if parse_status != 0: exit(1)
+}
