@@ -1,0 +1,214 @@
+================================================================================
+Statement builtins
+================================================================================
+
+echo("hi")
+cd("/tmp")
+mv("a", "b")
+cp("a", "b", true)
+rm("a", true, true)
+touch("f")
+sleep(1)
+clear()
+exit(1)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (builtin_stmt
+    (builtin)
+    (parameter_list
+      (string
+        (string_content))))
+  (builtin_stmt
+    (builtin)
+    (parameter_list
+      (string
+        (string_content))))
+  (builtin_stmt
+    (builtin)
+    (parameter_list
+      (string
+        (string_content))
+      (string
+        (string_content))))
+  (builtin_stmt
+    (builtin)
+    (parameter_list
+      (string
+        (string_content))
+      (string
+        (string_content))
+      (boolean)))
+  (builtin_stmt
+    (builtin)
+    (parameter_list
+      (string
+        (string_content))
+      (boolean)
+      (boolean)))
+  (builtin_stmt
+    (builtin)
+    (parameter_list
+      (string
+        (string_content))))
+  (builtin_stmt
+    (builtin)
+    (parameter_list
+      (integer)))
+  (builtin_stmt
+    (builtin)
+    (parameter_list))
+  (builtin_stmt
+    (builtin)
+    (parameter_list
+      (integer))))
+
+================================================================================
+Background job builtins
+================================================================================
+
+main {
+    lock("file")
+    await(pid())
+    disown()
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (main_block
+    (block
+      (builtin_stmt
+        (builtin)
+        (parameter_list
+          (string
+            (string_content))))
+      (builtin_stmt
+        (builtin)
+        (parameter_list
+          (builtin_expr
+            (builtin)
+            (parameter_list))))
+      (builtin_stmt
+        (builtin)
+        (parameter_list)))))
+
+================================================================================
+Expression builtins
+================================================================================
+
+let a = lines("f")
+let b = ls("dir", true, false)
+let c = pwd()
+let d = pid()
+let e = shellname()
+let f = shellversion()
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (builtin_expr
+      (builtin)
+      (parameter_list
+        (string
+          (string_content)))))
+  (variable_init
+    (variable)
+    (builtin_expr
+      (builtin)
+      (parameter_list
+        (string
+          (string_content))
+        (boolean)
+        (boolean))))
+  (variable_init
+    (variable)
+    (builtin_expr
+      (builtin)
+      (parameter_list)))
+  (variable_init
+    (variable)
+    (builtin_expr
+      (builtin)
+      (parameter_list)))
+  (variable_init
+    (variable)
+    (builtin_expr
+      (builtin)
+      (parameter_list)))
+  (variable_init
+    (variable)
+    (builtin_expr
+      (builtin)
+      (parameter_list))))
+
+================================================================================
+Builtin with modifiers and handler
+================================================================================
+
+trust suppress mv("source", "destination")
+suppress cd("/nonexistent") failed {
+    echo("no")
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (builtin_stmt
+    (command_modifier)
+    (builtin)
+    (parameter_list
+      (string
+        (string_content))
+      (string
+        (string_content))))
+  (builtin_stmt
+    (command_modifier)
+    (builtin)
+    (parameter_list
+      (string
+        (string_content)))
+    (handler
+      (handler_failed
+        (block
+          (builtin_stmt
+            (builtin)
+            (parameter_list
+              (string
+                (string_content)))))))))
+
+================================================================================
+Deprecated builtins without parentheses
+================================================================================
+
+echo "Hello"
+cd "/path"
+exit 0
+exit
+mv "a" "b"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (builtin_stmt
+    (builtin)
+    (string
+      (string_content)))
+  (builtin_stmt
+    (builtin)
+    (string
+      (string_content)))
+  (builtin_stmt
+    (builtin)
+    (integer))
+  (builtin_stmt
+    (builtin))
+  (builtin_stmt
+    (builtin)
+    (string
+      (string_content))
+    (string
+      (string_content))))
