@@ -11,10 +11,10 @@ Highlight queries live in `queries/highlights.scm`.
 ## Keeping in sync with Amber
 
 The grammar follows the parser on Amber's `staging` branch (`src/modules/**`).
-To check for drift, parse every `.ab` file of an Amber checkout (intentionally invalid test fixtures are skipped); the script fails on any `ERROR` node:
+To check for drift, parse every `.ab` file of an Amber checkout (intentionally invalid test fixtures are skipped). The script is written in Amber and fails on any `ERROR` node:
 
 ```sh
-scripts/check-amber-syntax.sh ../amber
+amber run scripts/check-amber-syntax.ab ../amber
 ```
 
 CI runs this against `staging` on every push and pull request, and weekly, together with the corpus tests, query validation and a check that `src/` was regenerated from `grammar.js`.
