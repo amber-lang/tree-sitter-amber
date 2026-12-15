@@ -36,7 +36,12 @@ fun is_excluded(path: Text): Bool {
 }
 
 fun list_amber_files(amber_dir: Text): [Text] {
-    const found = trust $ cd "{amber_dir}" && find . -name "*.ab" -type f | sed "s|^\./||" | sort $
+    // Hidden directories (`.git`, local worktrees, ...) are skipped. `pipefail`
+    // keeps a `find` error (e.g. an unreadable directory) from being masked by
+    // `sort`, so a partial file list is never accepted.
+    const found = $ cd "{amber_dir}" && set -o pipefail && find . -path "*/.*" -prune -o -name "*.ab" -type f -print | sed "s|^\./||" | sort $ failed(code) {
+        abort("cannot list the Amber files in '{amber_dir}' (exit code {code})", 2)
+    }
     let files = [Text]
     for path in split_lines(found) {
         if not is_excluded(path): files += ["{amber_dir}/{path}"]
@@ -69,13 +74,19 @@ main(args) {
     trust $ rm -f "{list_file}" $
 
     let summary = ""
+    let diagnostics = 0
     for line in split_lines(output) {
         if text_contains(line, "(ERROR") or text_contains(line, "(MISSING") {
             echo(replace(line, "{amber_dir}/", ""))
+            diagnostics += 1
         }
         if starts_with(line, "Total parses:"): summary = line
     }
-    echo(summary)
+    if summary != "": echo(summary)
 
-    if parse_status != 0: exit(1)
+    if parse_status != 0 {
+        // Not a syntax error (e.g. tree-sitter failed to run): show its output
+        if diagnostics == 0: abort("tree-sitter exited with code {parse_status}:\n{output}", 1)
+        exit(1)
+    }
 }

@@ -34,7 +34,10 @@ jobs:
       - name: Check generated parser is up to date
         run: |
           npm run generate
-          if ! git diff --exit-code -- src; then
+          # `--porcelain` also lists untracked files that generation recreated
+          if [ -n "$(git status --porcelain --untracked-files=all -- src)" ]; then
+            git status --short --untracked-files=all -- src
+            git diff -- src
             echo "::error::src/ is out of date. Run 'npm run generate' and commit the result."
             exit 1
           fi
