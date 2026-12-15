@@ -8,7 +8,8 @@
     "generate": "./node_modules/.bin/tree-sitter generate",
     "parse": "./node_modules/.bin/tree-sitter parse",
     "install": "node-gyp-build",
-    "prebuildify": "prebuildify --napi --strip"
+    "prebuildify": "prebuildify --napi --strip",
+    "test": "./node_modules/.bin/tree-sitter test"
   },
   "author": "Paweł Karaś",
   "license": "ISC",
@@ -39,7 +40,11 @@
   "tree-sitter": [
     {
       "scope": "source.amber",
-      "injection-regex": "^amber$"
+      "injection-regex": "^amber$",
+      "file-types": [
+        "ab"
+      ],
+      "highlights": "queries/highlights.scm"
     }
   ]
 }

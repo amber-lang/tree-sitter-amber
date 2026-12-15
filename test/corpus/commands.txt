@@ -1,0 +1,205 @@
+================================================================================
+Command with interpolation and options
+================================================================================
+
+let out = $ls -la {dir}$
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (command
+      (command_content)
+      (command_option)
+      (command_content)
+      (interpolation
+        (variable)))))
+
+================================================================================
+Command modifiers
+================================================================================
+
+trust suppress $rm -rf {dir}$
+silent foo()
+sudo $whoami$
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (command
+      (command_modifier)
+      (command_content)
+      (command_option)
+      (command_content)
+      (interpolation
+        (variable))))
+  (expression_statement
+    (function_call
+      (command_modifier)
+      (variable)
+      (parameter_list)))
+  (expression_statement
+    (command
+      (command_modifier)
+      (command_content))))
+
+================================================================================
+Command modifier block
+================================================================================
+
+trust {
+    $ls$
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command_modifier_block
+    (command_modifier)
+    (block
+      (expression_statement
+        (command
+          (command_content))))))
+
+================================================================================
+Deprecated unsafe modifier
+================================================================================
+
+unsafe $ls$
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (command
+      (command_modifier)
+      (command_content))))
+
+================================================================================
+Failed handler on expression statement
+================================================================================
+
+$ls$ failed {
+    echo("error")
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (command
+      (command_content))
+    (handler
+      (handler_failed
+        (block
+          (builtin_stmt
+            (builtin)
+            (parameter_list
+              (string
+                (string_content)))))))))
+
+================================================================================
+Handlers on variable statements
+================================================================================
+
+let x = $ls$ failed(code) {
+    echo(code)
+}
+x = foo() succeeded {
+    echo("ok")
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (command
+      (command_content))
+    (handler
+      (handler_failed
+        (variable)
+        (block
+          (builtin_stmt
+            (builtin)
+            (parameter_list
+              (variable)))))))
+  (variable_assignment
+    (variable)
+    (function_call
+      (variable)
+      (parameter_list))
+    (handler
+      (handler_succeeded
+        (block
+          (builtin_stmt
+            (builtin)
+            (parameter_list
+              (string
+                (string_content)))))))))
+
+================================================================================
+Exited handler with and without parameter
+================================================================================
+
+$ls$ exited(code) {
+    echo(code)
+}
+$ls$ exited {
+    echo("done")
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (command
+      (command_content))
+    (handler
+      (handler_exited
+        (variable)
+        (block
+          (builtin_stmt
+            (builtin)
+            (parameter_list
+              (variable)))))))
+  (expression_statement
+    (command
+      (command_content))
+    (handler
+      (handler_exited
+        (block
+          (builtin_stmt
+            (builtin)
+            (parameter_list
+              (string
+                (string_content)))))))))
+
+================================================================================
+Failure propagation
+================================================================================
+
+main {
+    $ls$?
+    let l = lines("file")?
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (main_block
+    (block
+      (expression_statement
+        (command
+          (command_content)
+          (handler_propagation)))
+      (variable_init
+        (variable)
+        (builtin_expr
+          (builtin)
+          (parameter_list
+            (string
+              (string_content)))
+          (handler_propagation))))))

@@ -1,17 +1,52 @@
+// Proposed revision of tree-sitter-amber/grammar.js, aligned with amber `staging`
+// (src/modules/**, grammar.ebnf). Precedence mirrors src/modules/expression/expr.rs.
+
+const PREC = {
+    ternary: 1,
+    range: 2,
+    or: 3,
+    and: 4,
+    equality: 5,
+    relation: 6,
+    additive: 7,
+    multiplicative: 8,
+    type: 9,
+    unary: 10,
+    postfix: 11,
+    call: 12,
+};
+
+const commaSep1 = (rule) => seq(rule, repeat(seq(",", rule)), optional(","));
+const commaSep = (rule) => optional(commaSep1(rule));
+
+const STATEMENT_BUILTINS = ["cd", "clear", "cp", "disown", "echo", "exit", "lock", "mv", "rm", "sleep", "touch", "await"];
+const EXPRESSION_BUILTINS = ["lines", "ls", "pid", "pwd", "shellname", "shellversion"];
+
 module.exports = grammar({
     name: "amber",
 
-    extras: $ => [$.comment, /\s/],
+    word: $ => $.variable,
+
+    extras: $ => [$.doc_comment, $.comment, /\s/],
+
+    conflicts: $ => [
+        // `[a, b]` is either an array literal or the target of a destructuring assignment
+        [$._expression, $.variable_set_destruct],
+        // `a[0] = x` (indexed assignment) vs the expression `a[0]`
+        [$._expression, $.variable_assignment],
+    ],
 
     rules: {
-        source_file: $ => repeat($._global_statement),
+        source_file: $ => seq(optional($.shebang), repeat($._global_statement)),
 
-        _global_statement: $ => seq(choice(
+        _global_statement: $ => choice(
             $.import_statement,
             $.function_definition,
             $.main_block,
-            $._statement
-        ), optional(";")),
+            $.test_block,
+            $._statement,
+            ";",
+        ),
 
         _statement: $ => prec.left(seq(choice(
             $.function_control_flow,
@@ -22,240 +57,346 @@ module.exports = grammar({
             $.while_loop,
             $.loop_control_flow,
             $.variable_init,
+            $.variable_init_destruct,
             $.variable_assignment,
-            $.shebang,
+            $.variable_set_destruct,
+            $.shorthand_assignment,
             $.builtin_stmt,
-            $.mv_stmt,
-            $._expression
+            $.command_modifier_block,
+            $.expression_statement,
         ), optional(";"))),
 
+        // Failure handlers are statement-level since amber#1212
+        expression_statement: $ => seq($._expression, optional(field("handler", $.handler))),
+
+        _brace_block: $ => seq("{", repeat(choice($._statement, ";")), "}"),
         block: $ => choice(
-            seq("{", repeat($._statement), "}"),
-            seq(":", $._statement)
+            $._brace_block,
+            seq(":", $._statement),
         ),
 
         main_block: $ => seq(
             "main",
-            optional(seq("(", $.variable, ")")),
-            $.block
+            optional(seq("(", field("args", $.variable), ")")),
+            field("body", $.block),
         ),
 
-        builtin_stmt: $ => seq(choice("cd", "echo", "exit"), $._expression),
+        test_block: $ => seq(
+            "test",
+            optional(field("name", $.string)),
+            field("body", $.block),
+        ),
 
-        mv_stmt: $ => seq("mv", $._expression, optional(","), $._expression),
+        // ---------------------------------------------------------------- builtins
 
-        reference: $ => "ref",
-        function_parameter_list_item: $ => prec.left(seq(
-            optional($.reference),
-            $.variable,
-            optional(seq(
-                ":",
-                $.type_name
+        builtin_stmt: $ => prec.right(choice(
+            seq(
+                optional(field("modifier", $.command_modifier)),
+                field("name", alias(choice(...STATEMENT_BUILTINS), $.builtin)),
+                field("arguments", $.parameter_list),
+                optional($.handler_propagation),
+                optional(field("handler", $.handler)),
+            ),
+            // Deprecated paren-less forms: `echo x`, `cd x`, `exit`, `exit 1`, `mv a b`, `touch x`, `lock x`
+            prec(-1, seq(
+                optional(field("modifier", $.command_modifier)),
+                field("name", alias(choice("cd", "echo", "touch", "lock"), $.builtin)),
+                $._expression,
+                optional($.handler_propagation),
+                optional(field("handler", $.handler)),
             )),
-            optional(seq(
-                "=",
-                $._expression
-            ))
+            prec(-1, seq(
+                optional(field("modifier", $.command_modifier)),
+                field("name", alias("mv", $.builtin)),
+                $._expression,
+                optional(","),
+                $._expression,
+                optional($.handler_propagation),
+                optional(field("handler", $.handler)),
+            )),
+            prec(-1, seq(field("name", alias("exit", $.builtin)), optional($._expression))),
         )),
 
-        function_parameter_list: $ => seq(
-            "(",
-            optional(
-                seq(
-                    $.function_parameter_list_item,
-                    repeat(
-                        seq(
-                            ",",
-                            $.function_parameter_list_item
-                        )
-                    )
-                )
-            ),
-            ")"
+        builtin_expr: $ => prec.right(PREC.call, seq(
+            optional(field("modifier", $.command_modifier)),
+            field("name", alias(choice(...EXPRESSION_BUILTINS), $.builtin)),
+            field("arguments", $.parameter_list),
+            optional($.handler_propagation),
+        )),
+
+        nameof: $ => prec(PREC.call, seq(
+            "nameof",
+            choice(seq("(", $.variable, ")"), $.variable),
+        )),
+
+        // ---------------------------------------------------------------- functions
+
+        reference: $ => "ref",
+        function_parameter_list_item: $ => seq(
+            optional($.reference),
+            field("name", $.variable),
+            optional(seq(":", field("type", $.type_name))),
+            optional(seq("=", field("default", $._expression))),
         ),
 
-        preprocessor_directive: $ => /\#\[[^]\s]+]/,
-        shebang: $ => /\#\!.*/,
+        function_parameter_list: $ => seq("(", commaSep($.function_parameter_list_item), ")"),
+
+        preprocessor_directive: $ => /#\[[^\]\s]+\]/,
+        shebang: $ => /#!.*/,
 
         function_definition: $ => seq(
-            optional($.preprocessor_directive),
+            repeat($.preprocessor_directive),
             optional("pub"),
             "fun",
             field("name", $.variable),
             field("parameters", $.function_parameter_list),
-            optional(seq(":", $.type_name)),
-            field("body", $.block),
+            optional(seq(":", field("return_type", $.type_name), optional(field("failable", "?")))),
+            // Function bodies must be braced (see function/declaration/mod.rs: `token(meta, "{")`)
+            field("body", alias($._brace_block, $.block)),
         ),
 
-        function_control_flow: $ => seq(choice("return", "fail"), $._expression),
+        function_control_flow: $ => prec.right(choice(
+            seq("return", $._expression, optional(field("handler", $.handler))),
+            seq("fail", optional($._expression)),
+        )),
+
+        // ---------------------------------------------------------------- imports
 
         import_item: $ => seq($.variable, optional(seq("as", $.variable))),
         import_statement: $ => seq(
             optional("pub"),
             "import",
             choice(
-                seq(
-                    "{",
-                    optional(seq($.import_item, repeat(seq(",", $.import_item)))),
-                    "}",
-                    "from",
-                    $.string,
-                ),
-                seq("*", "from", $.string),
+                seq("{", commaSep($.import_item), "}"),
+                "*",
             ),
+            "from",
+            field("path", $.string),
         ),
 
-        parameter_list: $ => seq(
-            "(",
-            optional(seq($._expression, repeat(seq(",", $._expression)))),
-            ")",
+        // ---------------------------------------------------------------- variables
+
+        variable_init: $ => seq(
+            repeat($.preprocessor_directive),
+            optional("pub"),
+            choice("const", "let"),
+            field("name", $.variable),
+            "=",
+            field("value", $._expression),
+            optional(field("handler", $.handler)),
         ),
 
-        subscript: $ => prec(1, seq("[", $._expression, "]")),
-        subscript_expression: $ => prec(5, seq($._expression, $.subscript)),
+        variable_init_destruct: $ => seq(
+            repeat($.preprocessor_directive),
+            optional("pub"),
+            choice("const", "let"),
+            "[", commaSep1($.variable), "]",
+            "=",
+            field("value", $._expression),
+            optional(field("handler", $.handler)),
+        ),
 
-        variable_init: $ => seq(choice("const", "let"), $.variable_assignment),
-        variable_assignment: $ => prec(3, seq(
-            $.variable, optional($.subscript),
-            choice("=", "+=", "-=", "*=", "/=", "%="),
-            $._expression
+        variable_assignment: $ => seq(
+            field("name", $.variable),
+            optional($.subscript),
+            "=",
+            field("value", $._expression),
+            optional(field("handler", $.handler)),
+        ),
+
+        variable_set_destruct: $ => seq(
+            "[", commaSep1($.variable), "]",
+            "=",
+            field("value", $._expression),
+            optional(field("handler", $.handler)),
+        ),
+
+        shorthand_assignment: $ => seq(
+            field("name", $.variable),
+            field("operator", choice("+=", "-=", "*=", "/=", "%=")),
+            field("value", $._expression),
+            optional(field("handler", $.handler)),
+        ),
+
+        // ---------------------------------------------------------------- control flow
+
+        if_cond: $ => prec.right(seq(
+            "if",
+            field("condition", $._expression),
+            field("consequence", $.block),
+            optional(seq("else", field("alternative", $.block))),
         )),
-        parentheses: $ => prec.left(1, seq("(", $._expression, ")")),
-
-        if_cond: $ => prec.left(seq("if", $._expression, $.block, optional(seq("else", $.block)))),
-        if_chain: $ => seq("if", "{", optional(repeat(seq($._expression, $.block))), optional(seq("else", $.block)), "}"),
-        if_ternary: $ => prec.left(1, seq($._expression, "then", $._expression, "else", $._expression)),
+        if_chain: $ => seq(
+            "if", "{",
+            repeat(seq($._expression, $.block)),
+            optional(seq("else", $.block)),
+            "}",
+        ),
 
         loop_infinite: $ => seq("loop", $.block),
-        for_loop: $ => seq("for", $.variable, optional(seq(",", $.variable)), "in", $._expression, $.block),
-        while_loop: $ => seq("while", $._expression, $.block),
+        for_loop: $ => seq(
+            "for",
+            $.variable,
+            optional(seq(",", $.variable)),
+            "in",
+            field("iterable", $._expression),
+            $.block,
+        ),
+        while_loop: $ => seq("while", field("condition", $._expression), $.block),
         loop_control_flow: $ => choice("break", "continue"),
 
-        boolean: $ => token(choice("true", "false")),
-        null: $ => token("null"),
-        number: $ => token(seq(optional(/[-+]/), /\d+(\.\d+)?/)),
+        // ---------------------------------------------------------------- types
+
         type_name_symbol: $ => choice("Text", "Num", "Int", "Bool", "Null"),
-        type_name: $ => prec.left(choice(
+        _simple_type: $ => choice(
             $.type_name_symbol,
-            seq("[", $.type_name_symbol, "]")
-        )),
-        status: $ => token("status"),
-        array: $ => seq("[", optional(seq($._expression, repeat(seq(",", $._expression)))), "]"),
-
-        function_call: $ => prec.right(2, seq(
-            field("name", $.variable),
-            seq($.parameter_list, optional($.handler)),
-        )),
-
-        builtin_expr: $ => prec(3, seq(choice('len', 'lines'), $.parameter_list)),
-
-        unop: $ => prec(3, choice(
-            seq('-', $._expression),
-            seq('not', $._expression),
-            seq('unsafe', $._expression),
-            seq('trust', $._expression),
-            seq('silent', $._expression),
-            seq('sudo', $._expression),
-            seq('nameof', $._expression),
-            seq('len', $._expression),
-            seq('lines', $._expression),
-        )),
-
-        binop: $ => choice(
-            prec.left(2, seq($._expression, '*', $._expression)),
-            prec.left(2, seq($._expression, '/', $._expression)),
-            prec.left(1, seq($._expression, '+', $._expression)),
-            prec.left(1, seq($._expression, '-', $._expression)),
-            prec.left(1, seq($._expression, '%', $._expression)),
-            prec.left(1, seq($._expression, '>', $._expression)),
-            prec.left(1, seq($._expression, '<', $._expression)),
-            prec.left(1, seq($._expression, '>=', $._expression)),
-            prec.left(1, seq($._expression, '<=', $._expression)),
-            prec.left(1, seq($._expression, '==', $._expression)),
-            prec.left(1, seq($._expression, '!=', $._expression)),
+            seq("[", optional($.type_name_symbol), "]"),
         ),
+        type_name: $ => prec.left(seq($._simple_type, repeat(seq("|", $._simple_type)))),
+
+        // ---------------------------------------------------------------- expressions
+
+        boolean: $ => choice("true", "false"),
+        null: $ => "null",
+        // Amber distinguishes `Int` (42) from `Num` (4.2, .5). The sign is a unary operator.
+        integer: $ => /\d+/,
+        number: $ => /\d*\.\d+/,
+        status: $ => prec.right(seq("status", optional(seq(token.immediate("("), ")")))),
+
+        array: $ => seq(
+            "[",
+            optional(choice(
+                field("type", $.type_name_symbol),
+                commaSep1($._expression),
+            )),
+            "]",
+        ),
+
+        parameter_list: $ => prec(1, seq("(", commaSep($._expression), ")")),
+
+        function_call: $ => prec.right(PREC.call, seq(
+            optional(field("modifier", $.command_modifier)),
+            field("name", $.variable),
+            field("arguments", alias($._call_arguments, $.parameter_list)),
+            optional($.handler_propagation),
+        )),
+        _call_arguments: $ => seq(token.immediate("("), commaSep($._expression), ")"),
+
+        subscript: $ => seq(token.immediate("["), $._expression, "]"),
+        subscript_expression: $ => prec(PREC.postfix, seq($._expression, $.subscript)),
+
+        parentheses: $ => seq("(", $._expression, ")"),
+
+        if_ternary: $ => prec.right(PREC.ternary, seq(
+            field("condition", $._expression),
+            "then",
+            field("consequence", $._expression),
+            "else",
+            field("alternative", $._expression),
+        )),
+
+        range: $ => prec.left(PREC.range, seq(
+            field("start", $._expression),
+            field("operator", choice("..", "..=")),
+            field("end", $._expression),
+        )),
+
+        unop: $ => choice(
+            prec(PREC.unary, seq(field("operator", "-"), $._expression)),
+            prec(PREC.unary, seq(field("operator", "not"), $._expression)),
+            prec(PREC.unary, seq(field("operator", "len"), $._expression)),
+        ),
+
+        binop: $ => {
+            const table = [
+                [PREC.multiplicative, choice("*", "/", "%")],
+                [PREC.additive, choice("+", "-")],
+                [PREC.relation, choice(">", "<", ">=", "<=")],
+                [PREC.equality, choice("==", "!=")],
+            ];
+            return choice(...table.map(([p, op]) => prec.left(p, seq(
+                field("left", $._expression),
+                field("operator", op),
+                field("right", $._expression),
+            ))));
+        },
 
         keyword_binop: $ => choice(
-            prec.left(2, seq($._expression, 'and', $._expression)),
-            prec.left(2, seq($._expression, 'or', $._expression)),
-            prec.left(1, seq($._expression, 'is', $._expression)),
-            prec.left(1, seq($._expression, 'as', $._expression)),
+            prec.left(PREC.and, seq(field("left", $._expression), field("operator", "and"), field("right", $._expression))),
+            prec.left(PREC.or, seq(field("left", $._expression), field("operator", "or"), field("right", $._expression))),
         ),
 
-        variable: $ => /\w+/,
+        // `as` / `is` take a type on the right-hand side, not an expression
+        type_operation: $ => prec.left(PREC.type, seq(
+            field("left", $._expression),
+            field("operator", choice("as", "is")),
+            field("type", $.type_name),
+        )),
+
+        variable: $ => /[A-Za-z_][A-Za-z0-9_]*/,
+
+        // ---------------------------------------------------------------- text & commands
 
         string_content: $ => token.immediate(prec(2, /[^\\"{]+/)),
         string: $ => seq(
             '"',
-            repeat(
-                choice(
-                    $.escape_sequence,
-                    $.interpolation,
-                    $.string_content
-                ),
-            ),
+            repeat(choice($.escape_sequence, $.interpolation, $.string_content)),
             '"',
         ),
 
-        handler_failed: $ => seq("failed", optional($.parameter_list), $.block),
+        escape_sequence: $ => token.immediate(seq("\\", optional(/./))),
+        interpolation: $ => seq("{", $._expression, "}"),
+
+        handler_failed: $ => seq("failed", optional(seq("(", $.variable, ")")), $.block),
         handler_succeeded: $ => seq("succeeded", $.block),
-        handler_exited: $ => seq("exited", $.parameter_list, $.block),
-        handler_propagation: $ => token("?"),
-        handler: $ => choice(
-            $.handler_failed,
-            $.handler_succeeded,
-            $.handler_exited,
-            $.handler_propagation
-        ),
+        handler_exited: $ => seq("exited", optional(seq("(", $.variable, ")")), $.block),
+        handler_propagation: $ => "?",
+        handler: $ => choice($.handler_failed, $.handler_succeeded, $.handler_exited),
 
-        escape_sequence: $ => token(seq("\\", optional(/./))),
-        interpolation: $ => prec(2, seq("{", $._expression, "}")),
         command_content: $ => token.immediate(prec(2, /[^\\${-]+/)),
+        command_option: $ => token.immediate(prec(1, seq(/-{1,2}/, optional(/[A-Za-z0-9-_]+/)))),
         command: $ => prec.right(seq(
+            optional(field("modifier", $.command_modifier)),
             "$",
-            repeat(
-                choice(
-                    $.escape_sequence,
-                    $.command_option,
-                    $.interpolation,
-                    $.command_content,
-                ),
-            ),
+            repeat(choice(
+                $.escape_sequence,
+                $.command_option,
+                $.interpolation,
+                $.command_content,
+            )),
             "$",
-            optional($.handler)
+            optional($.handler_propagation),
         )),
-        command_modifier_block: $ => seq(
-            repeat1(
-                choice(
-                    "silent",
-                    "trust",
-                    "sudo",
-                )
-            ),
-            $.block
-        ),
 
-        command_option: $ => token(seq(/-{1,2}/, optional(/[A-Za-z0-9-_]+/))),
+        command_modifier: $ => repeat1(choice("silent", "suppress", "trust", "unsafe", "sudo")),
+
+        // `{ ... }` alone is a scoped block; with modifiers it is `trust { ... }` etc.
+        command_modifier_block: $ => seq(optional($.command_modifier), $.block),
+
+        doc_comment: $ => token(prec(1, seq("///", /.*/))),
         comment: $ => token(seq("//", /.*/)),
+
         _expression: $ => choice(
             $.boolean,
             $.null,
+            $.integer,
             $.number,
-            $.type_name,
-            $.function_call,
-            $.if_ternary,
             $.status,
-            $.parentheses,
+            $.array,
+            $.string,
+            $.command,
+            $.function_call,
             $.builtin_expr,
+            $.nameof,
+            $.variable,
+            $.parentheses,
+            $.subscript_expression,
             $.unop,
             $.binop,
             $.keyword_binop,
-            $.subscript_expression,
-            $.command,
-            $.command_modifier_block,
-            $.array,
-            $.string,
-            $.variable,
+            $.type_operation,
+            $.range,
+            $.if_ternary,
         ),
     },
 });

@@ -1,0 +1,116 @@
+================================================================================
+Function definition
+================================================================================
+
+fun add(a: Int, b: Int): Int {
+    return a + b
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    (variable)
+    (function_parameter_list
+      (function_parameter_list_item
+        (variable)
+        (type_name
+          (type_name_symbol)))
+      (function_parameter_list_item
+        (variable)
+        (type_name
+          (type_name_symbol))))
+    (type_name
+      (type_name_symbol))
+    (block
+      (function_control_flow
+        (binop
+          (variable)
+          (variable))))))
+
+================================================================================
+Public failable function with attributes and docs
+================================================================================
+
+/// Docs
+#[allow_absurd_cast]
+#[allow_generic_return]
+pub fun f(a: [], ref b: Int = 1,): Text? {
+    fail 2
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (doc_comment)
+  (function_definition
+    (preprocessor_directive)
+    (preprocessor_directive)
+    (variable)
+    (function_parameter_list
+      (function_parameter_list_item
+        (variable)
+        (type_name))
+      (function_parameter_list_item
+        (reference)
+        (variable)
+        (type_name
+          (type_name_symbol))
+        (integer)))
+    (type_name
+      (type_name_symbol))
+    (block
+      (function_control_flow
+        (integer)))))
+
+================================================================================
+Union types in parameters
+================================================================================
+
+fun f(a: Text | Int | Bool | [Text]): [Int]? {
+    fail
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    (variable)
+    (function_parameter_list
+      (function_parameter_list_item
+        (variable)
+        (type_name
+          (type_name_symbol)
+          (type_name_symbol)
+          (type_name_symbol)
+          (type_name_symbol))))
+    (type_name
+      (type_name_symbol))
+    (block
+      (function_control_flow))))
+
+================================================================================
+Function call with trailing comma and propagation
+================================================================================
+
+main {
+    let r = foo(
+        1,
+        "two",
+    )?
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (main_block
+    (block
+      (variable_init
+        (variable)
+        (function_call
+          (variable)
+          (parameter_list
+            (integer)
+            (string
+              (string_content)))
+          (handler_propagation))))))

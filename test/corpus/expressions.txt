@@ -1,0 +1,266 @@
+================================================================================
+Logical operators bind looser than comparisons
+================================================================================
+
+let r = a > 1 and b < 2 or not c
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (keyword_binop
+      (keyword_binop
+        (binop
+          (variable)
+          (integer))
+        (binop
+          (variable)
+          (integer)))
+      (unop
+        (variable)))))
+
+================================================================================
+Modulo binds like multiplication
+================================================================================
+
+let r = a == b % 2 + 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (binop
+      (variable)
+      (binop
+        (binop
+          (variable)
+          (integer))
+        (integer)))))
+
+================================================================================
+Subtraction without spaces
+================================================================================
+
+let r = x-1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (binop
+      (variable)
+      (integer))))
+
+================================================================================
+Negative literals
+================================================================================
+
+let r = -2.5 + -3
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (binop
+      (unop
+        (number))
+      (unop
+        (integer)))))
+
+================================================================================
+Integer and number literals
+================================================================================
+
+let r = [1, 2.5, .5]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (array
+      (integer)
+      (number)
+      (number))))
+
+================================================================================
+Ternary
+================================================================================
+
+let r = x > 1 then "a" else "b"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (if_ternary
+      (binop
+        (variable)
+        (integer))
+      (string
+        (string_content))
+      (string
+        (string_content)))))
+
+================================================================================
+Type operations
+================================================================================
+
+let r = x is Int | Text then x as Text else ""
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (if_ternary
+      (type_operation
+        (variable)
+        (type_name
+          (type_name_symbol)
+          (type_name_symbol)))
+      (type_operation
+        (variable)
+        (type_name
+          (type_name_symbol)))
+      (string))))
+
+================================================================================
+Ranges and indexing
+================================================================================
+
+let r = arr[1..3]
+let s = arr[-1..=0]
+let t = arr[0]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (subscript_expression
+      (variable)
+      (subscript
+        (range
+          (integer)
+          (integer)))))
+  (variable_init
+    (variable)
+    (subscript_expression
+      (variable)
+      (subscript
+        (range
+          (unop
+            (integer))
+          (integer)))))
+  (variable_init
+    (variable)
+    (subscript_expression
+      (variable)
+      (subscript
+        (integer)))))
+
+================================================================================
+Typed and empty arrays
+================================================================================
+
+let a = [Text]
+let b = []
+let c = [
+    "x",
+    "y",
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (array
+      (type_name_symbol)))
+  (variable_init
+    (variable)
+    (array))
+  (variable_init
+    (variable)
+    (array
+      (string
+        (string_content))
+      (string
+        (string_content)))))
+
+================================================================================
+Status and nameof
+================================================================================
+
+let s = status()
+let n = nameof(s)
+echo("{status()} {nameof s}")
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (status))
+  (variable_init
+    (variable)
+    (nameof
+      (variable)))
+  (builtin_stmt
+    (builtin)
+    (parameter_list
+      (string
+        (interpolation
+          (status))
+        (string_content)
+        (interpolation
+          (nameof
+            (variable)))))))
+
+================================================================================
+String interpolation and escapes
+================================================================================
+
+let s = "a {b + 1} \"c\" \{d}"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (string
+      (string_content)
+      (interpolation
+        (binop
+          (variable)
+          (integer)))
+      (string_content)
+      (escape_sequence)
+      (string_content)
+      (escape_sequence)
+      (string_content)
+      (escape_sequence)
+      (string_content))))
+
+================================================================================
+Len as unary operator
+================================================================================
+
+let n = len(arr) - 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (binop
+      (unop
+        (parentheses
+          (variable)))
+      (integer))))

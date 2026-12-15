@@ -2,7 +2,18 @@
   {
     "type": "array",
     "named": true,
-    "fields": {},
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_name_symbol",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": false,
@@ -28,10 +39,6 @@
           "named": true
         },
         {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
           "type": "function_call",
           "named": true
         },
@@ -40,7 +47,15 @@
           "named": true
         },
         {
+          "type": "integer",
+          "named": true
+        },
+        {
           "type": "keyword_binop",
+          "named": true
+        },
+        {
+          "type": "nameof",
           "named": true
         },
         {
@@ -56,6 +71,10 @@
           "named": true
         },
         {
+          "type": "range",
+          "named": true
+        },
+        {
           "type": "status",
           "named": true
         },
@@ -68,7 +87,7 @@
           "named": true
         },
         {
-          "type": "type_name",
+          "type": "type_operation",
           "named": true
         },
         {
@@ -85,29 +104,241 @@
   {
     "type": "binop",
     "named": true,
+    "fields": {
+      "left": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "!=",
+            "named": false
+          },
+          {
+            "type": "%",
+            "named": false
+          },
+          {
+            "type": "*",
+            "named": false
+          },
+          {
+            "type": "+",
+            "named": false
+          },
+          {
+            "type": "-",
+            "named": false
+          },
+          {
+            "type": "/",
+            "named": false
+          },
+          {
+            "type": "<",
+            "named": false
+          },
+          {
+            "type": "<=",
+            "named": false
+          },
+          {
+            "type": "==",
+            "named": false
+          },
+          {
+            "type": ">",
+            "named": false
+          },
+          {
+            "type": ">=",
+            "named": false
+          }
+        ]
+      },
+      "right": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "block",
+    "named": true,
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
-          "type": "array",
-          "named": true
-        },
-        {
-          "type": "binop",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "builtin_expr",
-          "named": true
-        },
-        {
-          "type": "command",
+          "type": "builtin_stmt",
           "named": true
         },
         {
@@ -115,60 +346,156 @@
           "named": true
         },
         {
-          "type": "function_call",
+          "type": "expression_statement",
           "named": true
         },
         {
-          "type": "if_ternary",
+          "type": "for_loop",
           "named": true
         },
         {
-          "type": "keyword_binop",
+          "type": "function_control_flow",
           "named": true
         },
         {
-          "type": "null",
+          "type": "if_chain",
           "named": true
         },
         {
-          "type": "number",
+          "type": "if_cond",
           "named": true
         },
         {
-          "type": "parentheses",
+          "type": "loop_control_flow",
           "named": true
         },
         {
-          "type": "status",
+          "type": "loop_infinite",
           "named": true
         },
         {
-          "type": "string",
+          "type": "shorthand_assignment",
           "named": true
         },
         {
-          "type": "subscript_expression",
+          "type": "variable_assignment",
           "named": true
         },
         {
-          "type": "type_name",
+          "type": "variable_init",
           "named": true
         },
         {
-          "type": "unop",
+          "type": "variable_init_destruct",
           "named": true
         },
         {
-          "type": "variable",
+          "type": "variable_set_destruct",
+          "named": true
+        },
+        {
+          "type": "while_loop",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "block",
+    "type": "boolean",
     "named": true,
-    "fields": {},
+    "fields": {}
+  },
+  {
+    "type": "builtin_expr",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "parameter_list",
+            "named": true
+          }
+        ]
+      },
+      "modifier": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "command_modifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "builtin",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "handler_propagation",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "builtin_stmt",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "parameter_list",
+            "named": true
+          }
+        ]
+      },
+      "handler": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "handler",
+            "named": true
+          }
+        ]
+      },
+      "modifier": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "command_modifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "builtin",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": false,
@@ -190,19 +517,7 @@
           "named": true
         },
         {
-          "type": "builtin_stmt",
-          "named": true
-        },
-        {
           "type": "command",
-          "named": true
-        },
-        {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
-          "type": "for_loop",
           "named": true
         },
         {
@@ -210,15 +525,7 @@
           "named": true
         },
         {
-          "type": "function_control_flow",
-          "named": true
-        },
-        {
-          "type": "if_chain",
-          "named": true
-        },
-        {
-          "type": "if_cond",
+          "type": "handler_propagation",
           "named": true
         },
         {
@@ -226,19 +533,15 @@
           "named": true
         },
         {
+          "type": "integer",
+          "named": true
+        },
+        {
           "type": "keyword_binop",
           "named": true
         },
         {
-          "type": "loop_control_flow",
-          "named": true
-        },
-        {
-          "type": "loop_infinite",
-          "named": true
-        },
-        {
-          "type": "mv_stmt",
+          "type": "nameof",
           "named": true
         },
         {
@@ -254,7 +557,7 @@
           "named": true
         },
         {
-          "type": "shebang",
+          "type": "range",
           "named": true
         },
         {
@@ -270,117 +573,7 @@
           "named": true
         },
         {
-          "type": "type_name",
-          "named": true
-        },
-        {
-          "type": "unop",
-          "named": true
-        },
-        {
-          "type": "variable",
-          "named": true
-        },
-        {
-          "type": "variable_assignment",
-          "named": true
-        },
-        {
-          "type": "variable_init",
-          "named": true
-        },
-        {
-          "type": "while_loop",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "builtin_expr",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "parameter_list",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "builtin_stmt",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "array",
-          "named": true
-        },
-        {
-          "type": "binop",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "builtin_expr",
-          "named": true
-        },
-        {
-          "type": "command",
-          "named": true
-        },
-        {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
-          "type": "function_call",
-          "named": true
-        },
-        {
-          "type": "if_ternary",
-          "named": true
-        },
-        {
-          "type": "keyword_binop",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "parentheses",
-          "named": true
-        },
-        {
-          "type": "status",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "subscript_expression",
-          "named": true
-        },
-        {
-          "type": "type_name",
+          "type": "type_operation",
           "named": true
         },
         {
@@ -397,7 +590,18 @@
   {
     "type": "command",
     "named": true,
-    "fields": {},
+    "fields": {
+      "modifier": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "command_modifier",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": false,
@@ -415,7 +619,7 @@
           "named": true
         },
         {
-          "type": "handler",
+          "type": "handler_propagation",
           "named": true
         },
         {
@@ -426,26 +630,46 @@
     }
   },
   {
+    "type": "command_modifier",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "command_modifier_block",
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
           "type": "block",
+          "named": true
+        },
+        {
+          "type": "command_modifier",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "for_loop",
+    "type": "expression_statement",
     "named": true,
-    "fields": {},
+    "fields": {
+      "handler": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "handler",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
@@ -454,10 +678,6 @@
         },
         {
           "type": "binop",
-          "named": true
-        },
-        {
-          "type": "block",
           "named": true
         },
         {
@@ -473,10 +693,6 @@
           "named": true
         },
         {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
           "type": "function_call",
           "named": true
         },
@@ -485,7 +701,15 @@
           "named": true
         },
         {
+          "type": "integer",
+          "named": true
+        },
+        {
           "type": "keyword_binop",
+          "named": true
+        },
+        {
+          "type": "nameof",
           "named": true
         },
         {
@@ -501,6 +725,10 @@
           "named": true
         },
         {
+          "type": "range",
+          "named": true
+        },
+        {
           "type": "status",
           "named": true
         },
@@ -513,7 +741,7 @@
           "named": true
         },
         {
-          "type": "type_name",
+          "type": "type_operation",
           "named": true
         },
         {
@@ -528,13 +756,89 @@
     }
   },
   {
-    "type": "function_call",
+    "type": "for_loop",
     "named": true,
     "fields": {
-      "name": {
+      "iterable": {
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
           {
             "type": "variable",
             "named": true
@@ -547,11 +851,57 @@
       "required": true,
       "types": [
         {
-          "type": "handler",
+          "type": "block",
           "named": true
         },
         {
-          "type": "parameter_list",
+          "type": "variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "function_call",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "parameter_list",
+            "named": true
+          }
+        ]
+      },
+      "modifier": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "command_modifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "handler_propagation",
           "named": true
         }
       ]
@@ -560,10 +910,21 @@
   {
     "type": "function_control_flow",
     "named": true,
-    "fields": {},
+    "fields": {
+      "handler": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "handler",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "array",
@@ -586,10 +947,6 @@
           "named": true
         },
         {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
           "type": "function_call",
           "named": true
         },
@@ -598,7 +955,15 @@
           "named": true
         },
         {
+          "type": "integer",
+          "named": true
+        },
+        {
           "type": "keyword_binop",
+          "named": true
+        },
+        {
+          "type": "nameof",
           "named": true
         },
         {
@@ -614,6 +979,10 @@
           "named": true
         },
         {
+          "type": "range",
+          "named": true
+        },
+        {
           "type": "status",
           "named": true
         },
@@ -626,7 +995,7 @@
           "named": true
         },
         {
-          "type": "type_name",
+          "type": "type_operation",
           "named": true
         },
         {
@@ -654,6 +1023,16 @@
           }
         ]
       },
+      "failable": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "?",
+            "named": false
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
@@ -673,6 +1052,16 @@
             "named": true
           }
         ]
+      },
+      "return_type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_name",
+            "named": true
+          }
+        ]
       }
     },
     "children": {
@@ -681,10 +1070,6 @@
       "types": [
         {
           "type": "preprocessor_directive",
-          "named": true
-        },
-        {
-          "type": "type_name",
           "named": true
         }
       ]
@@ -708,85 +1093,120 @@
   {
     "type": "function_parameter_list_item",
     "named": true,
-    "fields": {},
+    "fields": {
+      "default": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_name",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
-      "multiple": true,
-      "required": true,
+      "multiple": false,
+      "required": false,
       "types": [
         {
-          "type": "array",
-          "named": true
-        },
-        {
-          "type": "binop",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "builtin_expr",
-          "named": true
-        },
-        {
-          "type": "command",
-          "named": true
-        },
-        {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
-          "type": "function_call",
-          "named": true
-        },
-        {
-          "type": "if_ternary",
-          "named": true
-        },
-        {
-          "type": "keyword_binop",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "parentheses",
-          "named": true
-        },
-        {
           "type": "reference",
-          "named": true
-        },
-        {
-          "type": "status",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "subscript_expression",
-          "named": true
-        },
-        {
-          "type": "type_name",
-          "named": true
-        },
-        {
-          "type": "unop",
-          "named": true
-        },
-        {
-          "type": "variable",
           "named": true
         }
       ]
@@ -809,10 +1229,6 @@
           "named": true
         },
         {
-          "type": "handler_propagation",
-          "named": true
-        },
-        {
           "type": "handler_succeeded",
           "named": true
         }
@@ -832,7 +1248,7 @@
           "named": true
         },
         {
-          "type": "parameter_list",
+          "type": "variable",
           "named": true
         }
       ]
@@ -851,11 +1267,16 @@
           "named": true
         },
         {
-          "type": "parameter_list",
+          "type": "variable",
           "named": true
         }
       ]
     }
+  },
+  {
+    "type": "handler_propagation",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "handler_succeeded",
@@ -905,10 +1326,6 @@
           "named": true
         },
         {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
           "type": "function_call",
           "named": true
         },
@@ -917,7 +1334,15 @@
           "named": true
         },
         {
+          "type": "integer",
+          "named": true
+        },
+        {
           "type": "keyword_binop",
+          "named": true
+        },
+        {
+          "type": "nameof",
           "named": true
         },
         {
@@ -933,6 +1358,10 @@
           "named": true
         },
         {
+          "type": "range",
+          "named": true
+        },
+        {
           "type": "status",
           "named": true
         },
@@ -945,7 +1374,7 @@
           "named": true
         },
         {
-          "type": "type_name",
+          "type": "type_operation",
           "named": true
         },
         {
@@ -962,171 +1391,377 @@
   {
     "type": "if_cond",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "array",
-          "named": true
-        },
-        {
-          "type": "binop",
-          "named": true
-        },
-        {
-          "type": "block",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "builtin_expr",
-          "named": true
-        },
-        {
-          "type": "command",
-          "named": true
-        },
-        {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
-          "type": "function_call",
-          "named": true
-        },
-        {
-          "type": "if_ternary",
-          "named": true
-        },
-        {
-          "type": "keyword_binop",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "parentheses",
-          "named": true
-        },
-        {
-          "type": "status",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "subscript_expression",
-          "named": true
-        },
-        {
-          "type": "type_name",
-          "named": true
-        },
-        {
-          "type": "unop",
-          "named": true
-        },
-        {
-          "type": "variable",
-          "named": true
-        }
-      ]
+    "fields": {
+      "alternative": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "consequence": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
     "type": "if_ternary",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "array",
-          "named": true
-        },
-        {
-          "type": "binop",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "builtin_expr",
-          "named": true
-        },
-        {
-          "type": "command",
-          "named": true
-        },
-        {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
-          "type": "function_call",
-          "named": true
-        },
-        {
-          "type": "if_ternary",
-          "named": true
-        },
-        {
-          "type": "keyword_binop",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "parentheses",
-          "named": true
-        },
-        {
-          "type": "status",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "subscript_expression",
-          "named": true
-        },
-        {
-          "type": "type_name",
-          "named": true
-        },
-        {
-          "type": "unop",
-          "named": true
-        },
-        {
-          "type": "variable",
-          "named": true
-        }
-      ]
+    "fields": {
+      "alternative": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "consequence": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1147,17 +1782,24 @@
   {
     "type": "import_statement",
     "named": true,
-    "fields": {},
+    "fields": {
+      "path": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "import_item",
-          "named": true
-        },
-        {
-          "type": "string",
           "named": true
         }
       ]
@@ -1192,10 +1834,6 @@
           "named": true
         },
         {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
           "type": "function_call",
           "named": true
         },
@@ -1204,7 +1842,15 @@
           "named": true
         },
         {
+          "type": "integer",
+          "named": true
+        },
+        {
           "type": "keyword_binop",
+          "named": true
+        },
+        {
+          "type": "nameof",
           "named": true
         },
         {
@@ -1220,6 +1866,10 @@
           "named": true
         },
         {
+          "type": "range",
+          "named": true
+        },
+        {
           "type": "status",
           "named": true
         },
@@ -1232,7 +1882,7 @@
           "named": true
         },
         {
-          "type": "type_name",
+          "type": "type_operation",
           "named": true
         },
         {
@@ -1249,84 +1899,193 @@
   {
     "type": "keyword_binop",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "array",
-          "named": true
-        },
-        {
-          "type": "binop",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "builtin_expr",
-          "named": true
-        },
-        {
-          "type": "command",
-          "named": true
-        },
-        {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
-          "type": "function_call",
-          "named": true
-        },
-        {
-          "type": "if_ternary",
-          "named": true
-        },
-        {
-          "type": "keyword_binop",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "parentheses",
-          "named": true
-        },
-        {
-          "type": "status",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "subscript_expression",
-          "named": true
-        },
-        {
-          "type": "type_name",
-          "named": true
-        },
-        {
-          "type": "unop",
-          "named": true
-        },
-        {
-          "type": "variable",
-          "named": true
-        }
-      ]
+    "fields": {
+      "left": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "and",
+            "named": false
+          },
+          {
+            "type": "or",
+            "named": false
+          }
+        ]
+      },
+      "right": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1352,98 +2111,37 @@
   {
     "type": "main_block",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "block",
-          "named": true
-        },
-        {
-          "type": "variable",
-          "named": true
-        }
-      ]
+    "fields": {
+      "args": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
-    "type": "mv_stmt",
+    "type": "nameof",
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
-        {
-          "type": "array",
-          "named": true
-        },
-        {
-          "type": "binop",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "builtin_expr",
-          "named": true
-        },
-        {
-          "type": "command",
-          "named": true
-        },
-        {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
-          "type": "function_call",
-          "named": true
-        },
-        {
-          "type": "if_ternary",
-          "named": true
-        },
-        {
-          "type": "keyword_binop",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "parentheses",
-          "named": true
-        },
-        {
-          "type": "status",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "subscript_expression",
-          "named": true
-        },
-        {
-          "type": "type_name",
-          "named": true
-        },
-        {
-          "type": "unop",
-          "named": true
-        },
         {
           "type": "variable",
           "named": true
@@ -1480,10 +2178,6 @@
           "named": true
         },
         {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
           "type": "function_call",
           "named": true
         },
@@ -1492,7 +2186,15 @@
           "named": true
         },
         {
+          "type": "integer",
+          "named": true
+        },
+        {
           "type": "keyword_binop",
+          "named": true
+        },
+        {
+          "type": "nameof",
           "named": true
         },
         {
@@ -1508,6 +2210,10 @@
           "named": true
         },
         {
+          "type": "range",
+          "named": true
+        },
+        {
           "type": "status",
           "named": true
         },
@@ -1520,7 +2226,7 @@
           "named": true
         },
         {
-          "type": "type_name",
+          "type": "type_operation",
           "named": true
         },
         {
@@ -1563,10 +2269,6 @@
           "named": true
         },
         {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
           "type": "function_call",
           "named": true
         },
@@ -1575,7 +2277,15 @@
           "named": true
         },
         {
+          "type": "integer",
+          "named": true
+        },
+        {
           "type": "keyword_binop",
+          "named": true
+        },
+        {
+          "type": "nameof",
           "named": true
         },
         {
@@ -1591,6 +2301,10 @@
           "named": true
         },
         {
+          "type": "range",
+          "named": true
+        },
+        {
           "type": "status",
           "named": true
         },
@@ -1603,7 +2317,7 @@
           "named": true
         },
         {
-          "type": "type_name",
+          "type": "type_operation",
           "named": true
         },
         {
@@ -1618,6 +2332,336 @@
     }
   },
   {
+    "type": "range",
+    "named": true,
+    "fields": {
+      "end": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "..",
+            "named": false
+          },
+          {
+            "type": "..=",
+            "named": false
+          }
+        ]
+      },
+      "start": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "shorthand_assignment",
+    "named": true,
+    "fields": {
+      "handler": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "handler",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "%=",
+            "named": false
+          },
+          {
+            "type": "*=",
+            "named": false
+          },
+          {
+            "type": "+=",
+            "named": false
+          },
+          {
+            "type": "-=",
+            "named": false
+          },
+          {
+            "type": "/=",
+            "named": false
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "source_file",
     "named": true,
     "fields": {},
@@ -1626,27 +2670,7 @@
       "required": false,
       "types": [
         {
-          "type": "array",
-          "named": true
-        },
-        {
-          "type": "binop",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "builtin_expr",
-          "named": true
-        },
-        {
           "type": "builtin_stmt",
-          "named": true
-        },
-        {
-          "type": "command",
           "named": true
         },
         {
@@ -1654,11 +2678,11 @@
           "named": true
         },
         {
-          "type": "for_loop",
+          "type": "expression_statement",
           "named": true
         },
         {
-          "type": "function_call",
+          "type": "for_loop",
           "named": true
         },
         {
@@ -1678,15 +2702,7 @@
           "named": true
         },
         {
-          "type": "if_ternary",
-          "named": true
-        },
-        {
           "type": "import_statement",
-          "named": true
-        },
-        {
-          "type": "keyword_binop",
           "named": true
         },
         {
@@ -1702,47 +2718,15 @@
           "named": true
         },
         {
-          "type": "mv_stmt",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "parentheses",
-          "named": true
-        },
-        {
           "type": "shebang",
           "named": true
         },
         {
-          "type": "status",
+          "type": "shorthand_assignment",
           "named": true
         },
         {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "subscript_expression",
-          "named": true
-        },
-        {
-          "type": "type_name",
-          "named": true
-        },
-        {
-          "type": "unop",
-          "named": true
-        },
-        {
-          "type": "variable",
+          "type": "test_block",
           "named": true
         },
         {
@@ -1754,11 +2738,24 @@
           "named": true
         },
         {
+          "type": "variable_init_destruct",
+          "named": true
+        },
+        {
+          "type": "variable_set_destruct",
+          "named": true
+        },
+        {
           "type": "while_loop",
           "named": true
         }
       ]
     }
+  },
+  {
+    "type": "status",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "string",
@@ -1812,10 +2809,6 @@
           "named": true
         },
         {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
           "type": "function_call",
           "named": true
         },
@@ -1824,7 +2817,15 @@
           "named": true
         },
         {
+          "type": "integer",
+          "named": true
+        },
+        {
           "type": "keyword_binop",
+          "named": true
+        },
+        {
+          "type": "nameof",
           "named": true
         },
         {
@@ -1840,6 +2841,10 @@
           "named": true
         },
         {
+          "type": "range",
+          "named": true
+        },
+        {
           "type": "status",
           "named": true
         },
@@ -1852,7 +2857,7 @@
           "named": true
         },
         {
-          "type": "type_name",
+          "type": "type_operation",
           "named": true
         },
         {
@@ -1895,10 +2900,6 @@
           "named": true
         },
         {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
           "type": "function_call",
           "named": true
         },
@@ -1907,7 +2908,15 @@
           "named": true
         },
         {
+          "type": "integer",
+          "named": true
+        },
+        {
           "type": "keyword_binop",
+          "named": true
+        },
+        {
+          "type": "nameof",
           "named": true
         },
         {
@@ -1920,6 +2929,10 @@
         },
         {
           "type": "parentheses",
+          "named": true
+        },
+        {
+          "type": "range",
           "named": true
         },
         {
@@ -1939,7 +2952,7 @@
           "named": true
         },
         {
-          "type": "type_name",
+          "type": "type_operation",
           "named": true
         },
         {
@@ -1954,12 +2967,38 @@
     }
   },
   {
+    "type": "test_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "type_name",
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
-      "required": true,
+      "multiple": true,
+      "required": false,
       "types": [
         {
           "type": "type_name_symbol",
@@ -1974,9 +3013,144 @@
     "fields": {}
   },
   {
+    "type": "type_operation",
+    "named": true,
+    "fields": {
+      "left": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "as",
+            "named": false
+          },
+          {
+            "type": "is",
+            "named": false
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "unop",
     "named": true,
-    "fields": {},
+    "fields": {
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "-",
+            "named": false
+          },
+          {
+            "type": "len",
+            "named": false
+          },
+          {
+            "type": "not",
+            "named": false
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": false,
       "required": true,
@@ -2002,10 +3176,6 @@
           "named": true
         },
         {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
           "type": "function_call",
           "named": true
         },
@@ -2014,7 +3184,15 @@
           "named": true
         },
         {
+          "type": "integer",
+          "named": true
+        },
+        {
           "type": "keyword_binop",
+          "named": true
+        },
+        {
+          "type": "nameof",
           "named": true
         },
         {
@@ -2030,6 +3208,10 @@
           "named": true
         },
         {
+          "type": "range",
+          "named": true
+        },
+        {
           "type": "status",
           "named": true
         },
@@ -2042,7 +3224,7 @@
           "named": true
         },
         {
-          "type": "type_name",
+          "type": "type_operation",
           "named": true
         },
         {
@@ -2059,85 +3241,120 @@
   {
     "type": "variable_assignment",
     "named": true,
-    "fields": {},
+    "fields": {
+      "handler": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "handler",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
-      "multiple": true,
-      "required": true,
+      "multiple": false,
+      "required": false,
       "types": [
         {
-          "type": "array",
-          "named": true
-        },
-        {
-          "type": "binop",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "builtin_expr",
-          "named": true
-        },
-        {
-          "type": "command",
-          "named": true
-        },
-        {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
-          "type": "function_call",
-          "named": true
-        },
-        {
-          "type": "if_ternary",
-          "named": true
-        },
-        {
-          "type": "keyword_binop",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "parentheses",
-          "named": true
-        },
-        {
-          "type": "status",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
           "type": "subscript",
-          "named": true
-        },
-        {
-          "type": "subscript_expression",
-          "named": true
-        },
-        {
-          "type": "type_name",
-          "named": true
-        },
-        {
-          "type": "unop",
-          "named": true
-        },
-        {
-          "type": "variable",
           "named": true
         }
       ]
@@ -2146,13 +3363,348 @@
   {
     "type": "variable_init",
     "named": true,
-    "fields": {},
+    "fields": {
+      "handler": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "handler",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
-      "multiple": false,
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "preprocessor_directive",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "variable_init_destruct",
+    "named": true,
+    "fields": {
+      "handler": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "handler",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
       "required": true,
       "types": [
         {
-          "type": "variable_assignment",
+          "type": "preprocessor_directive",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "variable_set_destruct",
+    "named": true,
+    "fields": {
+      "handler": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "handler",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "variable",
           "named": true
         }
       ]
@@ -2161,85 +3713,100 @@
   {
     "type": "while_loop",
     "named": true,
-    "fields": {},
+    "fields": {
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array",
+            "named": true
+          },
+          {
+            "type": "binop",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "builtin_expr",
+            "named": true
+          },
+          {
+            "type": "command",
+            "named": true
+          },
+          {
+            "type": "function_call",
+            "named": true
+          },
+          {
+            "type": "if_ternary",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "keyword_binop",
+            "named": true
+          },
+          {
+            "type": "nameof",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parentheses",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "status",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "type_operation",
+            "named": true
+          },
+          {
+            "type": "unop",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
-          "type": "array",
-          "named": true
-        },
-        {
-          "type": "binop",
-          "named": true
-        },
-        {
           "type": "block",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "builtin_expr",
-          "named": true
-        },
-        {
-          "type": "command",
-          "named": true
-        },
-        {
-          "type": "command_modifier_block",
-          "named": true
-        },
-        {
-          "type": "function_call",
-          "named": true
-        },
-        {
-          "type": "if_ternary",
-          "named": true
-        },
-        {
-          "type": "keyword_binop",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "parentheses",
-          "named": true
-        },
-        {
-          "type": "status",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "subscript_expression",
-          "named": true
-        },
-        {
-          "type": "type_name",
-          "named": true
-        },
-        {
-          "type": "unop",
-          "named": true
-        },
-        {
-          "type": "variable",
           "named": true
         }
       ]
@@ -2302,6 +3869,14 @@
     "named": false
   },
   {
+    "type": "..",
+    "named": false
+  },
+  {
+    "type": "..=",
+    "named": false
+  },
+  {
     "type": "/",
     "named": false
   },
@@ -2342,6 +3917,10 @@
     "named": false
   },
   {
+    "type": "?",
+    "named": false
+  },
+  {
     "type": "Bool",
     "named": false
   },
@@ -2378,16 +3957,12 @@
     "named": false
   },
   {
-    "type": "boolean",
-    "named": true
-  },
-  {
     "type": "break",
     "named": false
   },
   {
-    "type": "cd",
-    "named": false
+    "type": "builtin",
+    "named": true
   },
   {
     "type": "command_content",
@@ -2410,8 +3985,8 @@
     "named": false
   },
   {
-    "type": "echo",
-    "named": false
+    "type": "doc_comment",
+    "named": true
   },
   {
     "type": "else",
@@ -2420,10 +3995,6 @@
   {
     "type": "escape_sequence",
     "named": true
-  },
-  {
-    "type": "exit",
-    "named": false
   },
   {
     "type": "exited",
@@ -2435,6 +4006,10 @@
   },
   {
     "type": "failed",
+    "named": false
+  },
+  {
+    "type": "false",
     "named": false
   },
   {
@@ -2450,10 +4025,6 @@
     "named": false
   },
   {
-    "type": "handler_propagation",
-    "named": true
-  },
-  {
     "type": "if",
     "named": false
   },
@@ -2464,6 +4035,10 @@
   {
     "type": "in",
     "named": false
+  },
+  {
+    "type": "integer",
+    "named": true
   },
   {
     "type": "is",
@@ -2478,19 +4053,11 @@
     "named": false
   },
   {
-    "type": "lines",
-    "named": false
-  },
-  {
     "type": "loop",
     "named": false
   },
   {
     "type": "main",
-    "named": false
-  },
-  {
-    "type": "mv",
     "named": false
   },
   {
@@ -2539,7 +4106,7 @@
   },
   {
     "type": "status",
-    "named": true
+    "named": false
   },
   {
     "type": "string_content",
@@ -2554,7 +4121,19 @@
     "named": false
   },
   {
+    "type": "suppress",
+    "named": false
+  },
+  {
+    "type": "test",
+    "named": false
+  },
+  {
     "type": "then",
+    "named": false
+  },
+  {
+    "type": "true",
     "named": false
   },
   {
@@ -2575,6 +4154,10 @@
   },
   {
     "type": "{",
+    "named": false
+  },
+  {
+    "type": "|",
     "named": false
   },
   {

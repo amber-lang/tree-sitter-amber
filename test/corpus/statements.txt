@@ -1,0 +1,185 @@
+================================================================================
+Variable init and assignment
+================================================================================
+
+let a = 1
+const b = "x"
+a = 2
+a += 3
+arr[0] = 4
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (integer))
+  (variable_init
+    (variable)
+    (string
+      (string_content)))
+  (variable_assignment
+    (variable)
+    (integer))
+  (shorthand_assignment
+    (variable)
+    (integer))
+  (variable_assignment
+    (variable)
+    (subscript
+      (integer))
+    (integer)))
+
+================================================================================
+Public constant with attribute
+================================================================================
+
+#[allow_public_mutable]
+pub let counter = 0
+pub const VALUE = 42;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (preprocessor_directive)
+    (variable)
+    (integer))
+  (variable_init
+    (variable)
+    (integer)))
+
+================================================================================
+Array destructuring
+================================================================================
+
+let [a, b] = ["x", "y"]
+[a, b] = [b, a]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init_destruct
+    (variable)
+    (variable)
+    (array
+      (string
+        (string_content))
+      (string
+        (string_content))))
+  (variable_set_destruct
+    (variable)
+    (variable)
+    (array
+      (variable)
+      (variable))))
+
+================================================================================
+Newline separates destructuring from previous statement
+================================================================================
+
+let b = 1
+[a, b] = [1, 2]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (integer))
+  (variable_set_destruct
+    (variable)
+    (variable)
+    (array
+      (integer)
+      (integer))))
+
+================================================================================
+Newline separates parenthesised expression from previous statement
+================================================================================
+
+foo
+(1 + 2)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (variable))
+  (expression_statement
+    (parentheses
+      (binop
+        (integer)
+        (integer)))))
+
+================================================================================
+Semicolon-separated statements
+================================================================================
+
+let a = 1; let b = 2
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (integer))
+  (variable_init
+    (variable)
+    (integer)))
+
+================================================================================
+Bare scoped block
+================================================================================
+
+let outer = 1
+{
+    let inner = outer
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_init
+    (variable)
+    (integer))
+  (command_modifier_block
+    (block
+      (variable_init
+        (variable)
+        (variable)))))
+
+================================================================================
+Shebang
+================================================================================
+
+#!/usr/bin/env amber
+echo("hi")
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (shebang)
+  (builtin_stmt
+    (builtin)
+    (parameter_list
+      (string
+        (string_content)))))
+
+================================================================================
+Comments and doc comments
+================================================================================
+
+// regular comment
+/// doc comment
+let a = 1 // trailing
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (doc_comment)
+  (variable_init
+    (variable)
+    (integer))
+  (comment))

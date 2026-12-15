@@ -1,0 +1,200 @@
+================================================================================
+If with else
+================================================================================
+
+if a > 1 {
+    echo("big")
+} else {
+    echo("small")
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if_cond
+    (binop
+      (variable)
+      (integer))
+    (block
+      (builtin_stmt
+        (builtin)
+        (parameter_list
+          (string
+            (string_content)))))
+    (block
+      (builtin_stmt
+        (builtin)
+        (parameter_list
+          (string
+            (string_content)))))))
+
+================================================================================
+Single-line blocks
+================================================================================
+
+if ok: echo("yes")
+else: echo("no")
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if_cond
+    (variable)
+    (block
+      (builtin_stmt
+        (builtin)
+        (parameter_list
+          (string
+            (string_content)))))
+    (block
+      (builtin_stmt
+        (builtin)
+        (parameter_list
+          (string
+            (string_content)))))))
+
+================================================================================
+If chain
+================================================================================
+
+if {
+    x > 10: echo("big")
+    x > 5 {
+        echo("medium")
+    }
+    else: echo("small")
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if_chain
+    (binop
+      (variable)
+      (integer))
+    (block
+      (builtin_stmt
+        (builtin)
+        (parameter_list
+          (string
+            (string_content)))))
+    (binop
+      (variable)
+      (integer))
+    (block
+      (builtin_stmt
+        (builtin)
+        (parameter_list
+          (string
+            (string_content)))))
+    (block
+      (builtin_stmt
+        (builtin)
+        (parameter_list
+          (string
+            (string_content)))))))
+
+================================================================================
+For loop over range
+================================================================================
+
+for i in 0..5 {
+    echo(i)
+}
+for index, item in 0..=len(arr) - 1 {
+    continue
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (for_loop
+    (variable)
+    (range
+      (integer)
+      (integer))
+    (block
+      (builtin_stmt
+        (builtin)
+        (parameter_list
+          (variable)))))
+  (for_loop
+    (variable)
+    (variable)
+    (range
+      (integer)
+      (binop
+        (unop
+          (parentheses
+            (variable)))
+        (integer)))
+    (block
+      (loop_control_flow))))
+
+================================================================================
+While and infinite loop
+================================================================================
+
+while i < 10 {
+    i += 1
+}
+loop {
+    break
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (while_loop
+    (binop
+      (variable)
+      (integer))
+    (block
+      (shorthand_assignment
+        (variable)
+        (integer))))
+  (loop_infinite
+    (block
+      (loop_control_flow))))
+
+================================================================================
+Main and test blocks
+================================================================================
+
+main(args) {
+    echo(args)
+}
+test "adds numbers" {
+    echo(1 + 1)
+}
+test {
+    echo("unnamed")
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (main_block
+    (variable)
+    (block
+      (builtin_stmt
+        (builtin)
+        (parameter_list
+          (variable)))))
+  (test_block
+    (string
+      (string_content))
+    (block
+      (builtin_stmt
+        (builtin)
+        (parameter_list
+          (binop
+            (integer)
+            (integer))))))
+  (test_block
+    (block
+      (builtin_stmt
+        (builtin)
+        (parameter_list
+          (string
+            (string_content)))))))
