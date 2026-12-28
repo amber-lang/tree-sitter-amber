@@ -557,6 +557,10 @@
           "named": true
         },
         {
+          "type": "preprocessor_directive",
+          "named": true
+        },
+        {
           "type": "range",
           "named": true
         },
@@ -649,6 +653,10 @@
         {
           "type": "command_modifier",
           "named": true
+        },
+        {
+          "type": "preprocessor_directive",
+          "named": true
         }
       ]
     }
@@ -669,7 +677,7 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
@@ -722,6 +730,10 @@
         },
         {
           "type": "parentheses",
+          "named": true
+        },
+        {
+          "type": "preprocessor_directive",
           "named": true
         },
         {
@@ -855,6 +867,10 @@
           "named": true
         },
         {
+          "type": "preprocessor_directive",
+          "named": true
+        },
+        {
           "type": "variable",
           "named": true
         }
@@ -923,7 +939,7 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
         {
@@ -976,6 +992,10 @@
         },
         {
           "type": "parentheses",
+          "named": true
+        },
+        {
+          "type": "preprocessor_directive",
           "named": true
         },
         {
@@ -1358,6 +1378,10 @@
           "named": true
         },
         {
+          "type": "preprocessor_directive",
+          "named": true
+        },
+        {
           "type": "range",
           "named": true
         },
@@ -1498,6 +1522,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "preprocessor_directive",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1801,6 +1835,10 @@
         {
           "type": "import_item",
           "named": true
+        },
+        {
+          "type": "preprocessor_directive",
+          "named": true
         }
       ]
     }
@@ -2091,18 +2129,32 @@
   {
     "type": "loop_control_flow",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "preprocessor_directive",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "loop_infinite",
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
           "type": "block",
+          "named": true
+        },
+        {
+          "type": "preprocessor_directive",
           "named": true
         }
       ]
@@ -2132,6 +2184,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "preprocessor_directive",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -2659,6 +2721,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "preprocessor_directive",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -2990,6 +3062,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "preprocessor_directive",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -3350,9 +3432,13 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "preprocessor_directive",
+          "named": true
+        },
         {
           "type": "subscript",
           "named": true
@@ -3704,6 +3790,10 @@
       "required": true,
       "types": [
         {
+          "type": "preprocessor_directive",
+          "named": true
+        },
+        {
           "type": "variable",
           "named": true
         }
@@ -3802,11 +3892,15 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
           "type": "block",
+          "named": true
+        },
+        {
+          "type": "preprocessor_directive",
           "named": true
         }
       ]
