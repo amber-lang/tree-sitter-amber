@@ -19,6 +19,9 @@ const PREC = {
 const commaSep1 = (rule) => seq(rule, repeat(seq(",", rule)), optional(","));
 const commaSep = (rule) => optional(commaSep1(rule));
 
+// Compiler flags (`#[allow_dead_code]`) can precede any statement and belong to its node
+const flagged = ($, ...rule) => seq(repeat($.preprocessor_directive), ...rule);
+
 const STATEMENT_BUILTINS = ["cd", "clear", "cp", "disown", "echo", "exit", "lock", "mv", "rm", "sleep", "touch", "await"];
 const EXPRESSION_BUILTINS = ["lines", "ls", "pid", "pwd", "shellname", "shellversion"];
 
@@ -67,7 +70,7 @@ module.exports = grammar({
         ), optional(";"))),
 
         // Failure handlers are statement-level since amber#1212
-        expression_statement: $ => seq($._expression, optional(field("handler", $.handler))),
+        expression_statement: $ => flagged($, $._expression, optional(field("handler", $.handler))),
 
         _brace_block: $ => seq("{", repeat(choice($._statement, ";")), "}"),
         block: $ => choice(
@@ -75,13 +78,13 @@ module.exports = grammar({
             seq(":", $._statement),
         ),
 
-        main_block: $ => seq(
+        main_block: $ => flagged($,
             "main",
             optional(seq("(", field("args", $.variable), ")")),
             field("body", $.block),
         ),
 
-        test_block: $ => seq(
+        test_block: $ => flagged($,
             "test",
             optional(field("name", $.string)),
             field("body", $.block),
@@ -89,7 +92,7 @@ module.exports = grammar({
 
         // ---------------------------------------------------------------- builtins
 
-        builtin_stmt: $ => prec.right(choice(
+        builtin_stmt: $ => flagged($, prec.right(choice(
             seq(
                 optional(field("modifier", $.command_modifier)),
                 field("name", alias(choice(...STATEMENT_BUILTINS), $.builtin)),
@@ -115,7 +118,7 @@ module.exports = grammar({
                 optional(field("handler", $.handler)),
             )),
             prec(-1, seq(field("name", alias("exit", $.builtin)), optional($._expression))),
-        )),
+        ))),
 
         builtin_expr: $ => prec.right(PREC.call, seq(
             optional(field("modifier", $.command_modifier)),
@@ -144,8 +147,7 @@ module.exports = grammar({
         preprocessor_directive: $ => /#\[[^\]\s]+\]/,
         shebang: $ => /#!.*/,
 
-        function_definition: $ => seq(
-            repeat($.preprocessor_directive),
+        function_definition: $ => flagged($,
             optional("pub"),
             "fun",
             field("name", $.variable),
@@ -155,15 +157,15 @@ module.exports = grammar({
             field("body", alias($._brace_block, $.block)),
         ),
 
-        function_control_flow: $ => prec.right(choice(
+        function_control_flow: $ => flagged($, prec.right(choice(
             seq("return", $._expression, optional(field("handler", $.handler))),
             seq("fail", optional($._expression)),
-        )),
+        ))),
 
         // ---------------------------------------------------------------- imports
 
         import_item: $ => seq($.variable, optional(seq("as", $.variable))),
-        import_statement: $ => seq(
+        import_statement: $ => flagged($,
             optional("pub"),
             "import",
             choice(
@@ -176,8 +178,7 @@ module.exports = grammar({
 
         // ---------------------------------------------------------------- variables
 
-        variable_init: $ => seq(
-            repeat($.preprocessor_directive),
+        variable_init: $ => flagged($,
             optional("pub"),
             choice("const", "let"),
             field("name", $.variable),
@@ -186,8 +187,7 @@ module.exports = grammar({
             optional(field("handler", $.handler)),
         ),
 
-        variable_init_destruct: $ => seq(
-            repeat($.preprocessor_directive),
+        variable_init_destruct: $ => flagged($,
             optional("pub"),
             choice("const", "let"),
             "[", commaSep1($.variable), "]",
@@ -196,7 +196,7 @@ module.exports = grammar({
             optional(field("handler", $.handler)),
         ),
 
-        variable_assignment: $ => seq(
+        variable_assignment: $ => flagged($,
             field("name", $.variable),
             optional($.subscript),
             "=",
@@ -204,14 +204,14 @@ module.exports = grammar({
             optional(field("handler", $.handler)),
         ),
 
-        variable_set_destruct: $ => seq(
+        variable_set_destruct: $ => flagged($,
             "[", commaSep1($.variable), "]",
             "=",
             field("value", $._expression),
             optional(field("handler", $.handler)),
         ),
 
-        shorthand_assignment: $ => seq(
+        shorthand_assignment: $ => flagged($,
             field("name", $.variable),
             field("operator", choice("+=", "-=", "*=", "/=", "%=")),
             field("value", $._expression),
@@ -220,21 +220,21 @@ module.exports = grammar({
 
         // ---------------------------------------------------------------- control flow
 
-        if_cond: $ => prec.right(seq(
+        if_cond: $ => prec.right(flagged($,
             "if",
             field("condition", $._expression),
             field("consequence", $.block),
             optional(seq("else", field("alternative", $.block))),
         )),
-        if_chain: $ => seq(
+        if_chain: $ => flagged($,
             "if", "{",
             repeat(seq($._expression, $.block)),
             optional(seq("else", $.block)),
             "}",
         ),
 
-        loop_infinite: $ => seq("loop", $.block),
-        for_loop: $ => seq(
+        loop_infinite: $ => flagged($, "loop", $.block),
+        for_loop: $ => flagged($,
             "for",
             $.variable,
             optional(seq(",", $.variable)),
@@ -242,8 +242,8 @@ module.exports = grammar({
             field("iterable", $._expression),
             $.block,
         ),
-        while_loop: $ => seq("while", field("condition", $._expression), $.block),
-        loop_control_flow: $ => choice("break", "continue"),
+        while_loop: $ => flagged($, "while", field("condition", $._expression), $.block),
+        loop_control_flow: $ => flagged($, choice("break", "continue")),
 
         // ---------------------------------------------------------------- types
 
@@ -371,7 +371,7 @@ module.exports = grammar({
         command_modifier: $ => repeat1(choice("silent", "suppress", "trust", "unsafe", "sudo")),
 
         // `{ ... }` alone is a scoped block; with modifiers it is `trust { ... }` etc.
-        command_modifier_block: $ => seq(optional($.command_modifier), $.block),
+        command_modifier_block: $ => flagged($, optional($.command_modifier), $.block),
 
         doc_comment: $ => token(prec(1, seq("///", /.*/))),
         comment: $ => token(seq("//", /.*/)),

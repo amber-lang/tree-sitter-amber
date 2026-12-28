@@ -1,0 +1,306 @@
+================================================================================
+Flags on global statements
+================================================================================
+
+#[allow_dead_code]
+pub import { join } from "std/text"
+
+#[allow_absurd_cast]
+main {
+    echo(flag as Num)
+}
+
+#[allow_dead_code]
+test "name" {}
+
+#[allow_public_mutable]
+if true {
+    pub let first = 0
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_statement
+    (preprocessor_directive)
+    (import_item
+      (variable))
+    (string
+      (string_content)))
+  (main_block
+    (preprocessor_directive)
+    (block
+      (builtin_stmt
+        (builtin)
+        (parameter_list
+          (type_operation
+            (variable)
+            (type_name
+              (type_name_symbol)))))))
+  (test_block
+    (preprocessor_directive)
+    (string
+      (string_content))
+    (block))
+  (if_cond
+    (preprocessor_directive)
+    (boolean)
+    (block
+      (variable_init
+        (variable)
+        (integer)))))
+
+================================================================================
+Flags on statements in a block
+================================================================================
+
+fun cast(value: Text) {
+    #[allow_absurd_cast]
+    return value as Num
+}
+
+main {
+    #[allow_absurd_cast]
+    echo(flag as Num)
+
+    #[allow_dead_code]
+    $ false $ failed {
+        echo("failed")
+    }
+
+    #[allow_dead_code]
+    const copy = "0"
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_definition
+    (variable)
+    (function_parameter_list
+      (function_parameter_list_item
+        (variable)
+        (type_name
+          (type_name_symbol))))
+    (block
+      (function_control_flow
+        (preprocessor_directive)
+        (type_operation
+          (variable)
+          (type_name
+            (type_name_symbol))))))
+  (main_block
+    (block
+      (builtin_stmt
+        (preprocessor_directive)
+        (builtin)
+        (parameter_list
+          (type_operation
+            (variable)
+            (type_name
+              (type_name_symbol)))))
+      (expression_statement
+        (preprocessor_directive)
+        (command
+          (command_content))
+        (handler
+          (handler_failed
+            (block
+              (builtin_stmt
+                (builtin)
+                (parameter_list
+                  (string
+                    (string_content))))))))
+      (variable_init
+        (preprocessor_directive)
+        (variable)
+        (string
+          (string_content))))))
+
+================================================================================
+Multiple flags on one statement
+================================================================================
+
+main {
+    #[allow_absurd_cast]
+    #[allow_dead_code]
+    if true {
+        echo(1)
+    } else {
+        echo(2)
+    }
+    #[allow_absurd_cast] #[allow_dead_code] cast("1")
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (main_block
+    (block
+      (if_cond
+        (preprocessor_directive)
+        (preprocessor_directive)
+        (boolean)
+        (block
+          (builtin_stmt
+            (builtin)
+            (parameter_list
+              (integer))))
+        (block
+          (builtin_stmt
+            (builtin)
+            (parameter_list
+              (integer)))))
+      (expression_statement
+        (preprocessor_directive)
+        (preprocessor_directive)
+        (function_call
+          (variable)
+          (parameter_list
+            (string
+              (string_content))))))))
+
+================================================================================
+Inline flag in a single-line block
+================================================================================
+
+#[allow_nested_if_else]
+if flag == "1": #[allow_dead_code] echo(flag as Num)
+else: #[allow_dead_code] exit 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if_cond
+    (preprocessor_directive)
+    (binop
+      (variable)
+      (string
+        (string_content)))
+    (block
+      (builtin_stmt
+        (preprocessor_directive)
+        (builtin)
+        (parameter_list
+          (type_operation
+            (variable)
+            (type_name
+              (type_name_symbol))))))
+    (block
+      (builtin_stmt
+        (preprocessor_directive)
+        (builtin)
+        (integer)))))
+
+================================================================================
+Flags on every other kind of statement
+================================================================================
+
+#[allow_dead_code]
+if {
+    a: #[allow_dead_code] fail 1
+}
+#[allow_dead_code]
+loop {
+    #[allow_dead_code]
+    break
+}
+#[allow_dead_code]
+for i in items {}
+#[allow_dead_code]
+while true {}
+#[allow_absurd_cast]
+a = b as Num
+#[allow_absurd_cast]
+a[0] = b as Num
+#[allow_absurd_cast]
+a += b as Num
+#[allow_public_mutable]
+pub let [c, d] = [1, 2]
+#[allow_dead_code]
+[c, d] = [d, c]
+#[allow_dead_code]
+[c, d]
+#[allow_dead_code]
+trust {}
+#[allow_dead_code]
+silent mv "a" "b"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if_chain
+    (preprocessor_directive)
+    (variable)
+    (block
+      (function_control_flow
+        (preprocessor_directive)
+        (integer))))
+  (loop_infinite
+    (preprocessor_directive)
+    (block
+      (loop_control_flow
+        (preprocessor_directive))))
+  (for_loop
+    (preprocessor_directive)
+    (variable)
+    (variable)
+    (block))
+  (while_loop
+    (preprocessor_directive)
+    (boolean)
+    (block))
+  (variable_assignment
+    (preprocessor_directive)
+    (variable)
+    (type_operation
+      (variable)
+      (type_name
+        (type_name_symbol))))
+  (variable_assignment
+    (preprocessor_directive)
+    (variable)
+    (subscript
+      (integer))
+    (type_operation
+      (variable)
+      (type_name
+        (type_name_symbol))))
+  (shorthand_assignment
+    (preprocessor_directive)
+    (variable)
+    (type_operation
+      (variable)
+      (type_name
+        (type_name_symbol))))
+  (variable_init_destruct
+    (preprocessor_directive)
+    (variable)
+    (variable)
+    (array
+      (integer)
+      (integer)))
+  (variable_set_destruct
+    (preprocessor_directive)
+    (variable)
+    (variable)
+    (array
+      (variable)
+      (variable)))
+  (expression_statement
+    (preprocessor_directive)
+    (array
+      (variable)
+      (variable)))
+  (command_modifier_block
+    (preprocessor_directive)
+    (command_modifier)
+    (block))
+  (builtin_stmt
+    (preprocessor_directive)
+    (command_modifier)
+    (builtin)
+    (string
+      (string_content))
+    (string
+      (string_content))))
